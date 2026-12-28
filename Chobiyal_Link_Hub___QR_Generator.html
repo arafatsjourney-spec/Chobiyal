@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ছবিয়াল (Chobiyal) | Link Hub & Visiting Card QR</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri (Bengali) & Inter (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- QRCode.js Library for High-Res Client-Side QR Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        amberGold: '#F59E0B',
+                        darkBg: '#0A0A0B',
+                        cardBg: '#141416',
+                        cardBorder: '#242428',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0B;
+            color: #F4F4F5;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+        /* Smooth hover glow for social buttons */
+        .social-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .social-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(245, 158, 11, 0.5);
+            box-shadow: 0 8px 25px -5px rgba(245, 158, 11, 0.15);
+        }
+        .social-btn:active {
+            transform: translateY(0);
+        }
+        /* Ensure QR canvas/img renders crisp */
+        #qrcode-display img, #qrcode-display canvas {
+            margin: 0 auto;
+            border-radius: 12px;
+            max-width: 100%;
+            height: auto !important;
+        }
+        /* Modal animation */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-animate {
+            animation: fadeInScale 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md mx-auto flex flex-col items-center">
+
+        <!-- Profile Header -->
+        <header class="w-full text-center mb-8">
+            <!-- Brand Monogram / Camera Lens Emblem -->
+            <div class="relative w-24 h-24 mx-auto mb-4 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-400 to-zinc-700 shadow-lg shadow-amber-500/20">
+                <div class="w-full h-full rounded-full bg-[#121214] flex items-center justify-center">
+                    <!-- Minimal Camera Aperture SVG -->
+                    <svg class="w-11 h-11 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+                        <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+                        <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+                        <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
+                        <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
+                        <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+                    </svg>
+                </div>
+                <!-- Subtle Verified Dot -->
+                <span class="absolute bottom-1 right-1 w-6 h-6 bg-amber-500 rounded-full border-2 border-[#0A0A0B] flex items-center justify-center" title="Verified Creator">
+                    <svg class="w-3.5 h-3.5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </span>
+            </div>
+
+            <h1 class="text-3xl font-bold tracking-tight text-white">
+                ছবিয়াল <span class="text-amber-400 font-semibold">(Chobiyal)</span>
+            </h1>
+            <p class="mt-1.5 text-sm font-medium text-zinc-300 tracking-wide">
+                Photographer <span class="text-amber-500/80 mx-1">|</span> Filmmaker <span class="text-amber-500/80 mx-1">|</span> Content Creator
+            </p>
+            <p class="mt-1 text-xs text-zinc-500">Md. Arafat Islam</p>
+        </header>
+
+        <!-- Social Media Links Section -->
+        <section class="w-full space-y-3.5 mb-8" aria-label="Social Media Links">
+
+            <!-- Facebook Page -->
+            <a href="https://www.facebook.com/share/1ACrUGEsmC/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+               class="social-btn group w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-cardBg border border-cardBorder hover:bg-[#1a1a1e]">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-600/15 text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-base font-semibold text-zinc-100 group-hover:text-amber-400 transition-colors">ফেসবুক পেইজ</div>
+                        <div class="text-xs text-zinc-400">Facebook Page</div>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+
+            <!-- YouTube Channel -->
+            <a href="https://youtube.com/@chobiyal507?si=eVEJecao2k6MqlRV" target="_blank" rel="noopener noreferrer"
+               class="social-btn group w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-cardBg border border-cardBorder hover:bg-[#1a1a1e]">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-red-600/15 text-red-400 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-base font-semibold text-zinc-100 group-hover:text-amber-400 transition-colors">ইউটিউব চ্যানেল</div>
+                        <div class="text-xs text-zinc-400">@chobiyal507</div>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/chobiyal507?hvrq=aXZid2NsbDA1aW5m&utm_source=qr" target="_blank" rel="noopener noreferrer"
+               class="social-btn group w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-cardBg border border-cardBorder hover:bg-[#1a1a1e]">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-pink-600/15 text-pink-400 flex items-center justify-center group-hover:bg-gradient-to-tr group-hover:from-yellow-500 group-hover:via-pink-500 group-hover:to-purple-600 group-hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-base font-semibold text-zinc-100 group-hover:text-amber-400 transition-colors">ইনস্টাগ্রাম</div>
+                        <div class="text-xs text-zinc-400">@chobiyal507</div>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/qr/E2NBDTF7ORI5A1?s=p" target="_blank" rel="noopener noreferrer"
+               class="social-btn group w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-cardBg border border-cardBorder hover:bg-[#1a1a1e]">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-600/15 text-emerald-400 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.625.846 5.059 2.284 7.033l-1.498 5.467 5.612-1.472c1.908 1.253 4.19 1.972 6.602 1.972 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-base font-semibold text-zinc-100 group-hover:text-amber-400 transition-colors">হোয়াটসঅ্যাপ</div>
+                        <div class="text-xs text-zinc-400">WhatsApp Direct Chat</div>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+        </section>
+
+        <!-- Dedicated Visiting Card QR Button -->
+        <button id="open-qr-btn" type="button"
+                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-zinc-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+            </svg>
+            <span>ভিজিটিং কার্ড QR কোড (Visiting Card QR)</span>
+        </button>
+
+        <!-- Footer -->
+        <footer class="mt-10 text-center text-xs text-zinc-500">
+            <p>© <span id="year"></span> ছবিয়াল (Chobiyal) • All Rights Reserved</p>
+        </footer>
+    </main>
+
+    <!-- Visiting Card QR Code Modal -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="modal-animate w-full max-w-sm bg-[#141416] border border-zinc-800 rounded-3xl p-6 shadow-2xl relative">
+            <!-- Close Button -->
+            <button id="close-qr-btn" type="button" aria-label="Close modal"
+                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="text-center mb-5">
+                <h2 class="text-lg font-bold text-white">ভিজিটিং কার্ড QR কোড</h2>
+                <p class="text-xs text-zinc-400 mt-1">কার্ডে প্রিন্ট করার জন্য হাই-রেজুলেশন QR ডাউনলোড করুন</p>
+            </div>
+
+            <!-- QR Preview Box -->
+            <div id="qr-preview-container" class="p-4 rounded-2xl bg-white flex flex-col items-center justify-center mb-5 transition-colors duration-200 border border-zinc-700/50">
+                <div id="qrcode-display"></div>
+            </div>
+
+            <!-- Color Theme Selector -->
+            <div class="mb-4">
+                <label class="block text-xs font-medium text-zinc-400 mb-2">QR রঙ পছন্দ করুন (Color Style):</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-theme="bw"
+                            class="theme-btn px-2 py-2 rounded-xl text-xs font-semibold border border-amber-500 bg-zinc-800 text-white transition-all">
+                        কালো-সাদা
+                    </button>
+                    <button type="button" data-theme="wb"
+                            class="theme-btn px-2 py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 transition-all">
+                        সাদা-কালো
+                    </button>
+                    <button type="button" data-theme="gold"
+                            class="theme-btn px-2 py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-amber-400 hover:border-amber-500/60 transition-all">
+                        গোল্ড-ডার্ক
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom URL Input -->
+            <div class="mb-5">
+                <label for="qr-url-input" class="block text-xs font-medium text-zinc-400 mb-1.5">
+                    লিঙ্ক পরিবর্তন করুন (যেমন: আপনার লাইভ ওয়েবসাইট/Linktree লিঙ্ক):
+                </label>
+                <div class="flex gap-2">
+                    <input type="url" id="qr-url-input" placeholder="https://..."
+                           class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs focus:outline-none focus:border-amber-500 transition-colors">
+                    <button id="update-qr-btn" type="button"
+                            class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold border border-zinc-700 shrink-0 transition-colors">
+                        আপডেট
+                    </button>
+                </div>
+            </div>
+
+            <!-- Download PNG Button -->
+            <button id="download-qr-btn" type="button"
+                    class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-md shadow-amber-500/15">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>হাই-রেজুলেশন PNG ডাউনলোড</span>
+            </button>
+
+            <!-- Fallback Save Box (shown if browser blocks auto-download in preview) -->
+            <div id="qr-save-fallback" class="hidden mt-4 p-3 rounded-2xl bg-zinc-900 border border-zinc-700 text-center">
+                <p class="text-xs text-amber-400 mb-2">প্রিভিউতে অটো-ডাউনলোড বন্ধ থাকলে নিচের ছবিতে চেপে ধরে (বা Right-Click করে) <b>Save Image</b> করুন:</p>
+                <img id="qr-fallback-img" alt="Chobiyal QR Code" class="w-48 h-48 mx-auto rounded-xl border border-zinc-700">
+            </div>
+
+            <!-- Inline Toast Feedback -->
+            <p id="qr-toast" class="text-center text-xs text-emerald-400 mt-3 h-4 opacity-0 transition-opacity"></p>
+        </div>
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // QR Code State & Configuration
+        const themes = {
+            bw: { dark: '#000000', light: '#FFFFFF', bgClass: 'bg-white' },
+            wb: { dark: '#FFFFFF', light: '#0A0A0B', bgClass: 'bg-[#0A0A0B]' },
+            gold: { dark: '#F59E0B', light: '#141416', bgClass: 'bg-[#141416]' }
+        };
+
+        let currentTheme = 'bw';
+        let currentUrl = window.location.href;
+        let qrInstance = null;
+
+        // DOM Elements
+        const qrModal = document.getElementById('qr-modal');
+        const openQrBtn = document.getElementById('open-qr-btn');
+        const closeQrBtn = document.getElementById('close-qr-btn');
+        const qrDisplay = document.getElementById('qrcode-display');
+        const qrPreviewContainer = document.getElementById('qr-preview-container');
+        const qrUrlInput = document.getElementById('qr-url-input');
+        const updateQrBtn = document.getElementById('update-qr-btn');
+        const downloadQrBtn = document.getElementById('download-qr-btn');
+        const themeBtns = document.querySelectorAll('.theme-btn');
+        const qrToast = document.getElementById('qr-toast');
+
+        // Helper: Show subtle inline status message
+        function showToast(msg) {
+            qrToast.textContent = msg;
+            qrToast.classList.remove('opacity-0');
+            setTimeout(() => qrToast.classList.add('opacity-0'), 2500);
+        }
+
+        // Function: Render QR Code
+        function generateQR(url, themeKey) {
+            const theme = themes[themeKey] || themes.bw;
+            qrDisplay.innerHTML = '';
+
+            // Update preview box background to match theme
+            qrPreviewContainer.classList.remove('bg-white', 'bg-[#0A0A0B]', 'bg-[#141416]');
+            qrPreviewContainer.classList.add(theme.bgClass);
+
+            try {
+                // Generate crisp 220x220 preview (and high-res export handled in download)
+                qrInstance = new QRCode(qrDisplay, {
+                    text: url || 'https://www.instagram.com/chobiyal507',
+                    width: 220,
+                    height: 220,
+                    colorDark: theme.dark,
+                    colorLight: theme.light,
+                    correctLevel: QRCode.CorrectLevel.H // High error correction for print durability
+                });
+            } catch (error) {
+                console.error('QR generation failed:', error);
+                showToast('QR কোড তৈরিতে সমস্যা হয়েছে।');
+            }
+        }
+
+        // Open Modal
+        openQrBtn.addEventListener('click', () => {
+            qrModal.classList.remove('hidden');
+            qrModal.classList.add('flex');
+            qrUrlInput.value = currentUrl;
+            generateQR(currentUrl, currentTheme);
+        });
+
+        // Close Modal
+        function closeModal() {
+            qrModal.classList.add('hidden');
+            qrModal.classList.remove('flex');
+        }
+        closeQrBtn.addEventListener('click', closeModal);
+        qrModal.addEventListener('click', (e) => {
+            if (e.target === qrModal) closeModal();
+        });
+
+        // Theme Switching
+        themeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentTheme = btn.dataset.theme;
+                themeBtns.forEach(b => {
+                    b.classList.remove('border-amber-500', 'bg-zinc-800');
+                    b.classList.add('border-zinc-700', 'bg-zinc-900');
+                });
+                btn.classList.remove('border-zinc-700', 'bg-zinc-900');
+                btn.classList.add('border-amber-500', 'bg-zinc-800');
+                generateQR(currentUrl, currentTheme);
+            });
+        });
+
+        // Update Custom URL
+        updateQrBtn.addEventListener('click', () => {
+            const newUrl = qrUrlInput.value.trim();
+            if (!newUrl) {
+                showToast('অনুগ্রহ করে একটি সঠিক লিঙ্ক দিন।');
+                return;
+            }
+            currentUrl = newUrl;
+            generateQR(currentUrl, currentTheme);
+            showToast('QR কোড আপডেট হয়েছে!');
+        });
+
+        // Download High-Resolution (1024x1024) Print-Ready PNG
+        downloadQrBtn.addEventListener('click', () => {
+            const theme = themes[currentTheme] || themes.bw;
+            const fallbackBox = document.getElementById('qr-save-fallback');
+            const fallbackImg = document.getElementById('qr-fallback-img');
+            
+            const hiddenContainer = document.createElement('div');
+            hiddenContainer.style.position = 'fixed';
+            hiddenContainer.style.left = '-9999px';
+            hiddenContainer.style.top = '-9999px';
+            document.body.appendChild(hiddenContainer);
+
+            try {
+                // Generate ultra-crisp 1024x1024 QR for visiting card printing
+                new QRCode(hiddenContainer, {
+                    text: currentUrl,
+                    width: 1024,
+                    height: 1024,
+                    colorDark: theme.dark,
+                    colorLight: theme.light,
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                setTimeout(() => {
+                    const sourceCanvas = hiddenContainer.querySelector('canvas');
+                    const sourceImg = hiddenContainer.querySelector('img');
+
+                    const exportFromSource = (drawable) => {
+                        const paddedCanvas = document.createElement('canvas');
+                        const padding = 80;
+                        paddedCanvas.width = 1024 + padding * 2;
+                        paddedCanvas.height = 1024 + padding * 2;
+                        const ctx = paddedCanvas.getContext('2d');
+                        ctx.fillStyle = theme.light;
+                        ctx.fillRect(0, 0, paddedCanvas.width, paddedCanvas.height);
+                        ctx.drawImage(drawable, padding, padding, 1024, 1024);
+
+                        const dataUrl = paddedCanvas.toDataURL('image/png');
+                        
+                        // Always show fallback image so user can long-press / right-click save anytime
+                        fallbackImg.src = dataUrl;
+                        fallbackBox.classList.remove('hidden');
+
+                        // Try reliable Blob download
+                        paddedCanvas.toBlob((blob) => {
+                            if (blob) {
+                                const blobUrl = URL.createObjectURL(blob);
+                                const link = document.createElement('a');
+                                link.download = `Chobiyal_Visiting_Card_QR_${currentTheme}.png`;
+                                link.href = blobUrl;
+                                document.body.appendChild(link);
+                                link.click();
+                                document.body.removeChild(link);
+                                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+                                showToast('PNG তৈরি হয়েছে! নিচে থেকেও সেভ করতে পারেন।');
+                            }
+                        }, 'image/png');
+
+                        if (hiddenContainer.parentNode) document.body.removeChild(hiddenContainer);
+                    };
+
+                    if (sourceCanvas) {
+                        exportFromSource(sourceCanvas);
+                    } else if (sourceImg && sourceImg.complete) {
+                        exportFromSource(sourceImg);
+                    } else if (sourceImg) {
+                        sourceImg.onload = () => exportFromSource(sourceImg);
+                    } else {
+                        showToast('আবার চেষ্টা করুন।');
+                        if (hiddenContainer.parentNode) document.body.removeChild(hiddenContainer);
+                    }
+                }, 300);
+            } catch (err) {
+                console.error('Download error:', err);
+                showToast('ডাউনলোড করতে সমস্যা হয়েছে।');
+                if (hiddenContainer.parentNode) document.body.removeChild(hiddenContainer);
+            }
+        });
+    </script>
+</body>
+</html>
